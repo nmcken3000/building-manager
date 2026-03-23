@@ -1,0 +1,142 @@
+@use "../styles/variables" as *;
+
+// The shell uses a two-column flex layout: sidebar on the left, main on the right.
+// The main area itself is split vertically: top nav + scrollable content below.
+
+.app-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f7f6f9;
+}
+
+// ---- Sidebar ----
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 20%;
+  flex-shrink: 0;
+  background-color: $color-text-heading;
+  color: #fff;
+  padding: $space-lg 0;
+  overflow-y: auto;
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    padding: 0 $space-lg $space-xl;
+    text-decoration: none;
+
+    &-mark {
+      width: 28px;
+      height: 28px;
+      background-color: $color-accent;
+      border-radius: $border-radius-sm;
+    }
+
+    &-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  &__nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 $space-sm;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    padding: $space-sm $space-md;
+    border-radius: $border-radius-sm;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    // React Router adds .active to NavLink when the path matches
+    &.active {
+      background-color: $color-accent;
+      color: #fff;
+    }
+
+    &-icon {
+      font-size: 1rem;
+      width: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+  }
+}
+
+// ---- Main area (top nav + content) ----
+
+.main-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+// ---- Top nav ----
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 $space-xl;
+  background-color: $color-bg;
+  border-bottom: 1px solid $color-border;
+  flex-shrink: 0;
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $color-text-heading;
+    margin: 0;
+  }
+
+  &__logout {
+    background: none;
+    border: 1px solid $color-border;
+    color: $color-text;
+    padding: $space-xs $space-md;
+    border-radius: $border-radius-sm;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition:
+      border-color 0.15s,
+      color 0.15s;
+
+    &:hover {
+      border-color: $color-accent;
+      color: $color-accent;
+    }
+  }
+}
+
+// ---- Page content area ----
+
+.content-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: $space-xl;
+}

@@ -1,0 +1,130 @@
+@use 'sass:color';
+
+// Variables -- these will move to a shared variables file as the project grows
+$white: #ffffff;
+$grey-200: #e0e0e0;
+$grey-700: #616161;
+$grey-text: #757575;
+$error-color: #d32f2f;
+$primary-color: #1a1a2e;
+
+.background-cover {
+  min-height: 100vh;
+  background-color: $primary-color;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-aside {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-aside-inner {
+  padding: 24px;
+}
+
+.login-title {
+  font-size: 22px;
+  color: $white;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 4px;
+  margin-bottom: 0;
+}
+
+.login-wrapper {
+  background: $white;
+  margin-top: 32px;
+  padding: 20px 0;
+  border-radius: 4px;
+
+  .dist-cta-link {
+    padding-left: 20px;
+    font-size: 12px;
+    color: $primary-color;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.divider {
+  height: 1px;
+  background: $grey-200;
+  margin: 16px 0;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  padding: 0 20px;
+
+  label {
+    font-size: 12px;
+    color: $grey-text;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .form-control {
+    font-size: 12px;
+    display: block;
+    width: 100%;
+    height: 34px;
+    padding: 6px 12px;
+    color: #555;
+    background-color: $white;
+    border: 1px solid $grey-200;
+    border-radius: 4px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.15s ease;
+
+    &:focus {
+      border-color: $primary-color;
+    }
+  }
+
+  &.has-error .form-control {
+    border-color: $error-color;
+  }
+
+  .help-block {
+    font-size: 11px;
+    color: $error-color;
+    margin-top: 4px;
+    display: block;
+
+    &.api-error {
+      background: color.scale($error-color, $lightness: 91%);
+      padding: 8px 12px;
+      border-radius: 4px;
+    }
+  }
+}
+
+.btn-primary {
+  font-size: 13px;
+  font-weight: 600;
+  color: $white;
+  background-color: $primary-color;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 20px;
+  cursor: pointer;
+  width: 100%;
+  transition: opacity 0.15s ease;
+
+  &:hover:not(:disabled) {
+    opacity: 0.85;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,33 @@
+// Design tokens — single source of truth for all values
+// Use these variables throughout feature SCSS files
+
+// Colours
+$color-text: #6b6375;
+$color-text-heading: #08060d;
+$color-bg: #fff;
+$color-border: #e5e4e7;
+$color-accent: #aa3bff;
+$color-accent-bg: rgba(170, 59, 255, 0.1);
+
+// Typography
+$font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+$font-mono: ui-monospace, Consolas, monospace;
+$font-size-base: 18px;
+$line-height-base: 1.45;
+
+// Spacing scale
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 32px;
+$space-2xl: 48px;
+
+// Borders
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+
+// Breakpoints
+$bp-mobile: 768px;
+$bp-tablet: 1024px;

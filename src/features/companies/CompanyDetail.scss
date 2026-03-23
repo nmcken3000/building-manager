@@ -1,0 +1,75 @@
+@use "../../styles/variables" as *;
+
+.company-detail {
+  &__back {
+    font-size: 0.875rem;
+    color: $color-text;
+    text-decoration: none;
+    &:hover { color: $color-accent; }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-lg;
+
+    @media (max-width: $bp-tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    background-color: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-md;
+    padding: $space-lg;
+
+    &--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__card-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $color-text;
+    margin: 0 0 $space-md;
+  }
+
+  &__description {
+    color: $color-text;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  &__dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: $space-xs $space-md;
+    font-size: 0.9rem;
+
+    dt { color: $color-text; font-weight: 500; }
+    dd { color: $color-text-heading; margin: 0; }
+  }
+
+  &__buildings {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+
+    li {
+      background-color: $color-accent-bg;
+      color: $color-accent;
+      padding: $space-xs $space-md;
+      border-radius: $border-radius-sm;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+  }
+}

@@ -1,0 +1,73 @@
+@use "../../styles/variables" as *;
+
+.event-list {
+  &__table-wrapper {
+    overflow-x: auto;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-md;
+    background-color: $color-bg;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+
+    th {
+      text-align: left;
+      padding: $space-sm $space-md;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: $color-text;
+      background-color: #f9f8fb;
+      border-bottom: 1px solid $color-border;
+    }
+
+    td {
+      padding: $space-sm $space-md;
+      color: $color-text;
+      border-bottom: 1px solid $color-border;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background-color: #f9f8fb; }
+  }
+
+  &__link {
+    color: $color-accent;
+    text-decoration: none;
+    font-weight: 500;
+    &:hover { text-decoration: underline; }
+  }
+
+  &__badge {
+    display: inline-block;
+    padding: 2px $space-sm;
+    border-radius: $border-radius-sm;
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    &--upcoming {
+      background-color: rgba(59, 130, 246, 0.1);
+      color: #1d4ed8;
+    }
+
+    &--live {
+      background-color: rgba(22, 163, 74, 0.1);
+      color: #15803d;
+    }
+
+    &--past {
+      background-color: rgba(156, 163, 175, 0.15);
+      color: #6b7280;
+    }
+
+    &--cancelled {
+      background-color: rgba(220, 38, 38, 0.1);
+      color: #b91c1c;
+    }
+  }
+}

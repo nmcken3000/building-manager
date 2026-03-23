@@ -1,0 +1,18 @@
+// Minimal reset — Tailwind's preflight handles most of this
+// Only add things here that Tailwind doesn't cover
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+}

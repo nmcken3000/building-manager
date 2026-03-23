@@ -1,0 +1,32 @@
+@use 'variables' as *;
+
+// Flex centre — both axes
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Flex row with gap
+@mixin flex-row($gap: $space-md) {
+  display: flex;
+  align-items: center;
+  gap: $gap;
+}
+
+// Truncate text to single line with ellipsis
+@mixin truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// Responsive breakpoint helper
+// Usage: @include below(tablet) { ... }
+@mixin below($bp) {
+  @if $bp == mobile {
+    @media (max-width: $bp-mobile) { @content; }
+  } @else if $bp == tablet {
+    @media (max-width: $bp-tablet) { @content; }
+  }
+}

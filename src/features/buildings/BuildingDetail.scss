@@ -1,0 +1,111 @@
+@use "../../styles/variables" as *;
+
+.building-detail {
+  &__back {
+    font-size: 0.875rem;
+    color: $color-text;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: $space-xs;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__cover {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: $border-radius-md;
+    margin-bottom: $space-xl;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-lg;
+
+    @media (max-width: $bp-tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    background-color: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-md;
+    padding: $space-lg;
+  }
+
+  &__card-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $color-text;
+    margin: 0 0 $space-md;
+  }
+
+  &__description {
+    color: $color-text;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  &__dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: $space-xs $space-md;
+    font-size: 0.9rem;
+
+    dt {
+      color: $color-text;
+      font-weight: 500;
+    }
+
+    dd {
+      color: $color-text-heading;
+      margin: 0;
+    }
+  }
+
+  &__external-link {
+    color: $color-accent;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-md;
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-xs;
+    padding: $space-md;
+    background-color: $color-accent-bg;
+    border-radius: $border-radius-sm;
+    text-align: center;
+
+    &-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: $color-accent;
+    }
+
+    &-label {
+      font-size: 0.75rem;
+      color: $color-text;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+}
